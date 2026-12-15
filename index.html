@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d19">
-  <meta name="description" content="Change the rules. Explore the impossible. An interactive 3D world simulation playground.">
+  <meta name="theme-color" content="#080b16">
 
-  <title>WHAT IF? — World Lab</title>
+  <title>WHAT IF? — WORLD LAB</title>
+  <meta name="description" content="An interactive 3D world simulator. Change the rules. Explore the impossible.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Assamese:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -27,282 +27,393 @@
 
 <body>
 
-  <div id="app">
+<div class="app-shell">
 
-    <!-- HEADER -->
-    <header class="topbar">
-      <a href="#" class="brand">
-        <span class="brand-icon">✦</span>
-        <span>WHAT IF<span class="brand-dot">?</span></span>
-        <span class="brand-label">WORLD LAB</span>
-      </a>
+  <!-- HEADER -->
+  <header class="topbar">
 
-      <div class="header-center">
-        <span class="live-indicator"></span>
-        <span>SIMULATION ACTIVE</span>
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <div class="brand-name">WHAT IF?</div>
+        <div class="brand-subtitle">WORLD LAB</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+
+      <div class="simulation-status">
+        <span class="status-dot"></span>
+        <span data-i18n="simulationLive">SIMULATION LIVE</span>
       </div>
 
-      <div class="header-actions">
-        <button id="helpBtn" class="icon-btn" aria-label="Help">?</button>
-        <button id="fullscreenBtn" class="icon-btn" aria-label="Fullscreen">⛶</button>
+      <div class="language-control">
+        <span class="language-icon">🌐</span>
+        <select id="languageSelect" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="as">অসমীয়া</option>
+          <option value="hi">हिन्दी</option>
+        </select>
       </div>
-    </header>
 
-    <!-- MAIN LAYOUT -->
-    <main class="workspace">
+      <button class="icon-button" id="helpBtn" title="Help">?</button>
+      <button class="icon-button" id="fullscreenBtn" title="Fullscreen">⛶</button>
 
-      <!-- LEFT SIDEBAR -->
-      <aside class="sidebar">
+    </div>
+  </header>
 
-        <div class="section-heading">
-          <span>EXPERIMENT LAB</span>
-          <span class="section-count">01 — 06</span>
-        </div>
+  <!-- MAIN LAYOUT -->
+  <main class="main-layout">
+
+    <!-- LEFT PANEL -->
+    <aside class="sidebar">
+
+      <div class="panel-heading">
+        <span class="section-kicker" data-i18n="experimentLab">EXPERIMENT LAB</span>
+        <h2 data-i18n="experiments">Experiments</h2>
+        <p data-i18n="chooseExperiment">Choose a world to explore.</p>
+      </div>
+
+      <div class="experiment-list">
 
         <button class="experiment active" data-experiment="normal">
           <span class="experiment-icon">🌍</span>
-          <span>
-            <strong>Normal World</strong>
-            <small>Our familiar world</small>
+          <span class="experiment-info">
+            <strong data-i18n="normalWorld">Normal World</strong>
+            <small data-i18n="normalWorldDesc">A balanced planet</small>
           </span>
+          <span class="experiment-arrow">›</span>
         </button>
 
         <button class="experiment" data-experiment="gravity">
           <span class="experiment-icon">🪐</span>
-          <span>
-            <strong>Low Gravity</strong>
-            <small>What if gravity changed?</small>
+          <span class="experiment-info">
+            <strong data-i18n="gravityWorld">Gravity Shift</strong>
+            <small data-i18n="gravityWorldDesc">Change gravity</small>
           </span>
+          <span class="experiment-arrow">›</span>
         </button>
 
         <button class="experiment" data-experiment="storm">
-          <span class="experiment-icon">⛈️</span>
-          <span>
-            <strong>Storm World</strong>
-            <small>Control the weather</small>
+          <span class="experiment-icon">🌪️</span>
+          <span class="experiment-info">
+            <strong data-i18n="stormWorld">Storm Planet</strong>
+            <small data-i18n="stormWorldDesc">A world of storms</small>
           </span>
+          <span class="experiment-arrow">›</span>
         </button>
 
         <button class="experiment" data-experiment="night">
           <span class="experiment-icon">🌙</span>
-          <span>
-            <strong>Endless Night</strong>
-            <small>Explore darkness</small>
+          <span class="experiment-info">
+            <strong data-i18n="nightWorld">Dark World</strong>
+            <small data-i18n="nightWorldDesc">Explore the night</small>
           </span>
+          <span class="experiment-arrow">›</span>
         </button>
 
         <button class="experiment" data-experiment="sunny">
           <span class="experiment-icon">☀️</span>
-          <span>
-            <strong>Solar World</strong>
-            <small>A brighter planet</small>
+          <span class="experiment-info">
+            <strong data-i18n="sunnyWorld">Sunny World</strong>
+            <small data-i18n="sunnyWorldDesc">A bright new world</small>
           </span>
+          <span class="experiment-arrow">›</span>
         </button>
 
         <button class="experiment" data-experiment="alien">
           <span class="experiment-icon">👽</span>
-          <span>
-            <strong>Alien World</strong>
-            <small>A different atmosphere</small>
+          <span class="experiment-info">
+            <strong data-i18n="alienWorld">Alien World</strong>
+            <small data-i18n="alienWorldDesc">An unusual planet</small>
           </span>
+          <span class="experiment-arrow">›</span>
         </button>
 
-        <div class="sidebar-divider"></div>
+      </div>
 
-        <div class="section-heading">QUICK ACTIONS</div>
-
-        <button id="randomBtn" class="action-btn">
-          <span>🎲</span> Random Experiment
+      <div class="sidebar-actions">
+        <button class="secondary-button" id="randomBtn">
+          <span>🎲</span>
+          <span data-i18n="randomWorld">Random World</span>
         </button>
 
-        <button id="resetBtn" class="action-btn">
-          <span>↻</span> Reset World
+        <button class="secondary-button" id="resetBtn">
+          <span>↺</span>
+          <span data-i18n="resetWorld">Reset World</span>
+        </button>
+      </div>
+
+      <div class="sidebar-note">
+        <span>💡</span>
+        <p data-i18n="sidebarTip">Change the rules and discover what happens!</p>
+      </div>
+
+    </aside>
+
+    <!-- 3D WORLD VIEW -->
+    <section class="world-section">
+
+      <div class="world-top-info">
+        <div>
+          <span class="section-kicker" data-i18n="yourUniverse">YOUR UNIVERSE</span>
+          <h1 id="worldTitle">Normal World</h1>
+          <p id="worldDescription">A balanced planet with familiar conditions.</p>
+        </div>
+
+        <div class="world-clock">
+          <span data-i18n="worldTime">WORLD TIME</span>
+          <strong id="clock">12:00 PM</strong>
+        </div>
+      </div>
+
+      <div class="world-container">
+
+        <div id="threeCanvas"></div>
+
+        <div class="loading-screen" id="loadingScreen">
+          <div class="loader"></div>
+          <strong data-i18n="loadingWorld">Creating your world...</strong>
+          <small data-i18n="preparingSimulation">Preparing 3D simulation</small>
+        </div>
+
+        <div class="world-overlay">
+          <div class="world-label">
+            <span class="world-label-dot"></span>
+            <span data-i18n="liveWorld">LIVE WORLD</span>
+          </div>
+
+          <div class="world-controls">
+            <button id="autoRotateBtn" class="viewer-button">
+              <span>⟳</span>
+              <span data-i18n="autoRotate">Auto Rotate</span>
+            </button>
+
+            <button id="pauseBtn" class="viewer-button">
+              <span>Ⅱ</span>
+              <span data-i18n="pause">Pause</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="world-bottom-info">
+        <span>✦ <span data-i18n="interactiveSimulation">Interactive 3D Simulation</span></span>
+        <span data-i18n="dragToExplore">Drag to rotate · Scroll to zoom</span>
+      </div>
+
+    </section>
+
+    <!-- RIGHT CONTROL PANEL -->
+    <aside class="control-panel">
+
+      <div class="panel-heading">
+        <span class="section-kicker" data-i18n="worldControls">WORLD CONTROLS</span>
+        <h2 data-i18n="changeReality">Change Reality</h2>
+        <p data-i18n="adjustConditions">Adjust your world's conditions.</p>
+      </div>
+
+      <!-- GRAVITY -->
+      <div class="control-card">
+
+        <div class="control-heading">
+          <label for="gravitySlider" data-i18n="gravity">Gravity</label>
+          <strong id="gravityValue">1.0x</strong>
+        </div>
+
+        <input
+          type="range"
+          id="gravitySlider"
+          min="0"
+          max="3"
+          step="0.1"
+          value="1"
+        >
+
+        <div class="range-labels">
+          <span data-i18n="low">Low</span>
+          <span data-i18n="normal">Normal</span>
+          <span data-i18n="high">High</span>
+        </div>
+
+      </div>
+
+      <!-- WEATHER -->
+      <div class="control-card">
+
+        <div class="control-heading">
+          <label for="weatherSelect" data-i18n="weather">Weather</label>
+          <span>🌦️</span>
+        </div>
+
+        <select id="weatherSelect" class="control-select">
+          <option value="clear" data-i18n="clearWeather">Clear</option>
+          <option value="rain" data-i18n="rain">Rain</option>
+          <option value="storm" data-i18n="storm">Storm</option>
+          <option value="snow" data-i18n="snow">Snow</option>
+          <option value="fog" data-i18n="fog">Fog</option>
+        </select>
+
+      </div>
+
+      <!-- TIME -->
+      <div class="control-card">
+
+        <div class="control-heading">
+          <label for="timeSlider" data-i18n="timeOfDay">Time of Day</label>
+          <strong id="timeValue">12:00 PM</strong>
+        </div>
+
+        <input
+          type="range"
+          id="timeSlider"
+          min="0"
+          max="24"
+          step="0.5"
+          value="12"
+        >
+
+        <div class="range-labels">
+          <span data-i18n="midnight">Midnight</span>
+          <span data-i18n="noon">Noon</span>
+          <span data-i18n="midnight">Midnight</span>
+        </div>
+
+      </div>
+
+      <!-- SPEED -->
+      <div class="control-card">
+
+        <div class="control-heading">
+          <label for="speedSlider" data-i18n="simulationSpeed">Simulation Speed</label>
+          <strong id="speedValue">1.0x</strong>
+        </div>
+
+        <input
+          type="range"
+          id="speedSlider"
+          min="0"
+          max="3"
+          step="0.1"
+          value="1"
+        >
+
+        <div class="range-labels">
+          <span data-i18n="slow">Slow</span>
+          <span data-i18n="normal">Normal</span>
+          <span data-i18n="fast">Fast</span>
+        </div>
+
+      </div>
+
+      <!-- WORLD STATISTICS -->
+      <div class="stats-section">
+
+        <div class="stats-heading" data-i18n="worldStatistics">WORLD STATISTICS</div>
+
+        <div class="stat-row">
+          <span data-i18n="gravity">Gravity</span>
+          <strong id="gravityStat">1.0x</strong>
+        </div>
+
+        <div class="stat-row">
+          <span data-i18n="temperature">Temperature</span>
+          <strong id="temperatureStat">22°C</strong>
+        </div>
+
+        <div class="stat-row">
+          <span data-i18n="atmosphere">Atmosphere</span>
+          <strong id="atmosphereStat">Stable</strong>
+        </div>
+
+      </div>
+
+      <!-- SAVE / SHARE -->
+      <div class="save-actions">
+
+        <button class="primary-button" id="saveBtn">
+          <span>💾</span>
+          <span data-i18n="saveWorld">Save World</span>
         </button>
 
-        <div class="sidebar-footer">
-          <span class="footer-orb"></span>
-          <span>Powered by imagination</span>
-        </div>
-
-      </aside>
-
-      <!-- SIMULATION VIEW -->
-      <section class="simulation">
-
-        <div id="worldContainer">
-
-          <div class="world-overlay">
-            <div class="world-title">
-              <span class="world-tag">CURRENT EXPERIMENT</span>
-              <h1 id="worldTitle">Our Normal World</h1>
-              <p id="worldDescription">
-                Welcome to your experimental universe.
-              </p>
-            </div>
-
-            <div class="world-controls">
-              <button id="rotateBtn" class="control-pill">
-                <span>⟳</span> Auto Rotate
-              </button>
-              <button id="pauseBtn" class="control-pill">
-                <span>Ⅱ</span> Pause
-              </button>
-            </div>
-          </div>
-
-          <div id="loadingScreen" class="loading-screen">
-            <div class="loading-orb"></div>
-            <strong>Creating your universe...</strong>
-            <span>Preparing the simulation</span>
-          </div>
-
-          <div id="threeCanvas"></div>
-
-          <div class="world-hint">
-            DRAG TO ROTATE · SCROLL TO ZOOM
-          </div>
-
-        </div>
-
-        <!-- BOTTOM STATUS -->
-        <div class="statusbar">
-          <div>
-            <span class="status-dot"></span>
-            <span id="statusText">WORLD READY</span>
-          </div>
-          <div id="clockDisplay">00:00</div>
-          <div>WORLD LAB <span class="version">v1.0</span></div>
-        </div>
-
-      </section>
-
-      <!-- RIGHT CONTROL PANEL -->
-      <aside class="control-panel">
-
-        <div class="panel-heading">
-          <div>
-            <span class="panel-kicker">WORLD CONFIGURATION</span>
-            <h2>Control Centre</h2>
-          </div>
-          <span class="settings-icon">⚙</span>
-        </div>
-
-        <div class="control-group">
-          <div class="control-label">
-            <label for="gravitySlider">Gravity</label>
-            <strong id="gravityValue">100%</strong>
-          </div>
-          <input type="range" id="gravitySlider" min="0" max="200" value="100">
-          <div class="range-labels">
-            <span>Zero</span><span>Normal</span><span>Extreme</span>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <div class="control-label">
-            <label for="weatherSelect">Weather</label>
-          </div>
-          <select id="weatherSelect">
-            <option value="clear">Clear Sky</option>
-            <option value="rain">Rain</option>
-            <option value="storm">Thunderstorm</option>
-            <option value="snow">Snow</option>
-            <option value="fog">Fog</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <div class="control-label">
-            <label for="timeSlider">Time of Day</label>
-            <strong id="timeValue">12:00 PM</strong>
-          </div>
-          <input type="range" id="timeSlider" min="0" max="24" value="12">
-          <div class="range-labels">
-            <span>Midnight</span><span>Noon</span><span>Midnight</span>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <div class="control-label">
-            <label for="speedSlider">Time Speed</label>
-            <strong id="speedValue">1×</strong>
-          </div>
-          <input type="range" id="speedSlider" min="0" max="10" value="1">
-          <div class="range-labels">
-            <span>Stop</span><span>Fast Forward</span>
-          </div>
-        </div>
-
-        <div class="panel-divider"></div>
-
-        <div class="section-heading">WORLD STATISTICS</div>
-
-        <div class="stat-card">
-          <span>🌡️</span>
-          <div>
-            <small>Temperature</small>
-            <strong id="temperatureStat">22°C</strong>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <span>🌍</span>
-          <div>
-            <small>Gravity Level</small>
-            <strong id="gravityStat">9.8 m/s²</strong>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <span>🌤️</span>
-          <div>
-            <small>Atmosphere</small>
-            <strong id="atmosphereStat">Normal</strong>
-          </div>
-        </div>
-
-        <div class="panel-divider"></div>
-
-        <button id="saveBtn" class="primary-btn">
-          ✦ Save Experiment
+        <button class="secondary-button" id="shareBtn">
+          <span>↗</span>
+          <span data-i18n="shareWorld">Share World</span>
         </button>
 
-        <button id="shareBtn" class="secondary-btn">
-          ↗ Share My World
-        </button>
+      </div>
 
-      </aside>
+    </aside>
 
-    </main>
+  </main>
 
-    <!-- FOOTER -->
-    <footer class="app-footer">
-      <span>WHAT IF? — WORLD LAB</span>
-      <span>Created by Bidyut Kalita · bidyutscreations</span>
-      <span>Experiment responsibly. Imagine infinitely.</span>
-    </footer>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span data-i18n="footerTagline">Change the Rules. Explore the Impossible.</span>
+    <span>Created by Bidyut Kalita · <strong>bidyutscreations</strong></span>
+  </footer>
 
-  </div>
+</div>
 
-  <!-- HELP MODAL -->
-  <div id="helpModal" class="modal hidden">
-    <div class="modal-content">
-      <button id="closeHelp" class="modal-close">×</button>
-      <h2>Welcome to WHAT IF?</h2>
-      <p>Explore a miniature experimental world and discover what happens when you change its conditions.</p>
-      <ul>
-        <li>Select experiments from the left panel.</li>
-        <li>Adjust gravity, weather and time.</li>
-        <li>Drag the world to explore it.</li>
-        <li>Save or share your experiment.</li>
-      </ul>
-      <p class="modal-note">This is a visual simulation, not a scientifically accurate Earth model.</p>
+<!-- HELP MODAL -->
+<div class="modal-backdrop" id="helpModal">
+
+  <div class="modal">
+
+    <button class="modal-close" id="closeHelp">×</button>
+
+    <span class="section-kicker" data-i18n="welcome">WELCOME TO WORLD LAB</span>
+    <h2 data-i18n="howToExplore">How to Explore</h2>
+
+    <div class="help-content">
+
+      <div class="help-item">
+        <span>🌍</span>
+        <div>
+          <strong data-i18n="chooseWorldHelp">Choose an experiment</strong>
+          <p data-i18n="chooseWorldHelpDesc">Select different worlds from the experiment panel.</p>
+        </div>
+      </div>
+
+      <div class="help-item">
+        <span>🎛️</span>
+        <div>
+          <strong data-i18n="changeSettingsHelp">Change the settings</strong>
+          <p data-i18n="changeSettingsHelpDesc">Adjust gravity, weather, time and simulation speed.</p>
+        </div>
+      </div>
+
+      <div class="help-item">
+        <span>🖱️</span>
+        <div>
+          <strong data-i18n="explorePlanetHelp">Explore the planet</strong>
+          <p data-i18n="explorePlanetHelpDesc">Drag to rotate and scroll to zoom in or out.</p>
+        </div>
+      </div>
+
+      <div class="help-item">
+        <span>💾</span>
+        <div>
+          <strong data-i18n="saveShareHelp">Save and share</strong>
+          <p data-i18n="saveShareHelpDesc">Save your experiment or share it with others.</p>
+        </div>
+      </div>
+
     </div>
+
+    <button class="primary-button modal-done" id="closeHelpBottom" data-i18n="letsExplore">
+      Let's Explore
+    </button>
+
   </div>
 
-  <div id="toast" class="toast"></div>
+</div>
 
-  <script type="module" src="script.js"></script>
+<!-- NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
