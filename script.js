@@ -1,7 +1,9 @@
 
 /* =====================================================
    WHAT IF? — WORLD LAB
-   3D SIMULATION ENGINE
+   MULTILINGUAL 3D SIMULATION ENGINE
+   English | Assamese | Hindi
+
    Created by Bidyut Kalita
    bidyutscreations
 ===================================================== */
@@ -9,9 +11,9 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-// =====================================================
-// 1. DOM ELEMENTS
-// =====================================================
+/* =====================================================
+   1. DOM ELEMENTS
+===================================================== */
 
 const $ = (id) => document.getElementById(id);
 
@@ -20,8 +22,7 @@ const ui = {
   loading: $("loadingScreen"),
   title: $("worldTitle"),
   description: $("worldDescription"),
-  status: $("statusText"),
-  clock: $("clockDisplay"),
+  clock: $("clock"),
 
   gravity: $("gravitySlider"),
   gravityValue: $("gravityValue"),
@@ -36,7 +37,7 @@ const ui = {
   temperature: $("temperatureStat"),
   atmosphere: $("atmosphereStat"),
 
-  rotate: $("rotateBtn"),
+  rotate: $("autoRotateBtn"),
   pause: $("pauseBtn"),
 
   random: $("randomBtn"),
@@ -48,12 +49,516 @@ const ui = {
   fullscreen: $("fullscreenBtn"),
   modal: $("helpModal"),
   closeHelp: $("closeHelp"),
+  closeHelpBottom: $("closeHelpBottom"),
+  language: $("languageSelect"),
   toast: $("toast")
 };
 
-// =====================================================
-// 2. SIMULATION STATE
-// =====================================================
+/* =====================================================
+   2. TRANSLATIONS
+===================================================== */
+
+const translations = {
+
+  en: {
+    simulationLive: "SIMULATION LIVE",
+    experimentLab: "EXPERIMENT LAB",
+    experiments: "Experiments",
+    chooseExperiment: "Choose a world to explore.",
+
+    normalWorld: "Normal World",
+    normalWorldDesc: "A balanced planet",
+    gravityWorld: "Gravity Shift",
+    gravityWorldDesc: "Change gravity",
+    stormWorld: "Storm Planet",
+    stormWorldDesc: "A world of storms",
+    nightWorld: "Dark World",
+    nightWorldDesc: "Explore the night",
+    sunnyWorld: "Sunny World",
+    sunnyWorldDesc: "A bright new world",
+    alienWorld: "Alien World",
+    alienWorldDesc: "An unusual planet",
+
+    randomWorld: "Random World",
+    resetWorld: "Reset World",
+    sidebarTip: "Change the rules and discover what happens!",
+
+    yourUniverse: "YOUR UNIVERSE",
+    worldTime: "WORLD TIME",
+    loadingWorld: "Creating your world...",
+    preparingSimulation: "Preparing 3D simulation",
+    liveWorld: "LIVE WORLD",
+    autoRotate: "Auto Rotate",
+    manualRotate: "Manual Rotate",
+    pause: "Pause",
+    resume: "Resume",
+    interactiveSimulation: "Interactive 3D Simulation",
+    dragToExplore: "Drag to rotate · Scroll to zoom",
+
+    worldControls: "WORLD CONTROLS",
+    changeReality: "Change Reality",
+    adjustConditions: "Adjust your world's conditions.",
+
+    gravity: "Gravity",
+    low: "Low",
+    normal: "Normal",
+    high: "High",
+
+    weather: "Weather",
+    clearWeather: "Clear",
+    rain: "Rain",
+    storm: "Storm",
+    snow: "Snow",
+    fog: "Fog",
+
+    timeOfDay: "Time of Day",
+    midnight: "Midnight",
+    noon: "Noon",
+
+    simulationSpeed: "Simulation Speed",
+    slow: "Slow",
+    fast: "Fast",
+
+    worldStatistics: "WORLD STATISTICS",
+    temperature: "Temperature",
+    atmosphere: "Atmosphere",
+
+    saveWorld: "Save World",
+    shareWorld: "Share World",
+
+    footerTagline: "Change the Rules. Explore the Impossible.",
+
+    welcome: "WELCOME TO WORLD LAB",
+    howToExplore: "How to Explore",
+    chooseWorldHelp: "Choose an experiment",
+    chooseWorldHelpDesc: "Select different worlds from the experiment panel.",
+    changeSettingsHelp: "Change the settings",
+    changeSettingsHelpDesc: "Adjust gravity, weather, time and simulation speed.",
+    explorePlanetHelp: "Explore the planet",
+    explorePlanetHelpDesc: "Drag to rotate and scroll to zoom in or out.",
+    saveShareHelp: "Save and share",
+    saveShareHelpDesc: "Save your experiment or share it with others.",
+    letsExplore: "Let's Explore",
+
+    normalTitle: "Our Normal World",
+    normalDescription: "Explore a familiar planet under normal conditions.",
+    gravityTitle: "Low Gravity",
+    gravityDescription: "What happens when gravity becomes much weaker?",
+    stormTitle: "Storm World",
+    stormDescription: "A planet covered by dramatic atmospheric activity.",
+    nightTitle: "Endless Night",
+    nightDescription: "Explore a world without direct daylight.",
+    sunnyTitle: "Solar World",
+    sunnyDescription: "Experience a brighter and warmer planet.",
+    alienTitle: "Alien World",
+    alienDescription: "Explore a fictional world beyond our familiar environment.",
+
+    customTitle: "Custom Universe",
+    customDescription: "You are changing the physical conditions of this world.",
+    customWeatherTitle: "Custom Weather Experiment",
+    restoredTitle: "Restored Universe",
+    restoredDescription: "Your previously saved experiment has been restored.",
+    sharedTitle: "Shared Custom Universe",
+    sharedDescription: "You are exploring another creator's world.",
+
+    atmosphereNormal: "Normal",
+    atmosphereRainy: "Rainy",
+    atmosphereStormy: "Stormy",
+    atmosphereSnow: "Snow",
+    atmosphereFoggy: "Foggy",
+    atmosphereUnstable: "Unstable",
+    atmosphereDark: "Dark",
+    atmosphereClear: "Clear",
+    atmosphereAlien: "Alien",
+
+    activated: "activated",
+    saved: "Your experiment has been saved!",
+    saveError: "Unable to save. Check browser storage.",
+    copied: "Experiment link copied!",
+    linkCopied: "Link copied!",
+    copyError: "Unable to copy link. Try HTTPS.",
+    sharedLoaded: "Shared world loaded!",
+    invalidLink: "Invalid shared experiment link.",
+    worldReset: "World restored to normal",
+    fullscreenError: "Fullscreen is not available.",
+    simulationPaused: "SIMULATION PAUSED",
+    worldReady: "WORLD READY",
+    simulationError: "SIMULATION ERROR",
+    loadingError: "Unable to create your universe.",
+    loadingErrorDesc: "Please check your internet connection and reload."
+  },
+
+  as: {
+    simulationLive: "চিমুলেচন চলি আছে",
+    experimentLab: "পৰীক্ষাগাৰ",
+    experiments: "পৰীক্ষাসমূহ",
+    chooseExperiment: "অন্বেষণ কৰিবলৈ এখন পৃথিৱী বাছনি কৰক।",
+
+    normalWorld: "সাধাৰণ পৃথিৱী",
+    normalWorldDesc: "এখন সন্তুলিত গ্ৰহ",
+    gravityWorld: "মাধ্যাকৰ্ষণৰ পৰিৱৰ্তন",
+    gravityWorldDesc: "মাধ্যাকৰ্ষণ সলনি কৰক",
+    stormWorld: "ধুমুহাৰ গ্ৰহ",
+    stormWorldDesc: "ধুমুহাৰে ভৰা এখন পৃথিৱী",
+    nightWorld: "আন্ধাৰ পৃথিৱী",
+    nightWorldDesc: "ৰাতিৰ পৃথিৱী অন্বেষণ কৰক",
+    sunnyWorld: "ৰ'দঘাই পৃথিৱী",
+    sunnyWorldDesc: "এখন উজ্জ্বল পৃথিৱী",
+    alienWorld: "অচিনাকি পৃথিৱী",
+    alienWorldDesc: "এখন ব্যতিক্ৰমী গ্ৰহ",
+
+    randomWorld: "যাদৃচ্ছিক পৃথিৱী",
+    resetWorld: "পুনৰ আৰম্ভ কৰক",
+    sidebarTip: "নিয়ম সলনি কৰক আৰু কি ঘটে চাওক!",
+
+    yourUniverse: "আপোনাৰ বিশ্বব্ৰহ্মাণ্ড",
+    worldTime: "পৃথিৱীৰ সময়",
+    loadingWorld: "আপোনাৰ পৃথিৱীখন সৃষ্টি হৈ আছে...",
+    preparingSimulation: "3D চিমুলেচন প্ৰস্তুত কৰা হৈছে",
+    liveWorld: "সজীৱ পৃথিৱী",
+    autoRotate: "স্বয়ংক্ৰিয় ঘূৰণ",
+    manualRotate: "হাতেৰে ঘূৰাওক",
+    pause: "বিৰতি",
+    resume: "পুনৰ আৰম্ভ",
+    interactiveSimulation: "ইণ্টাৰেক্টিভ 3D চিমুলেচন",
+    dragToExplore: "ঘূৰাবলৈ টানি নিয়ক · ডাঙৰকৈ চাবলৈ স্ক্ৰল কৰক",
+
+    worldControls: "পৃথিৱীৰ নিয়ন্ত্ৰণ",
+    changeReality: "পৃথিৱী সলনি কৰক",
+    adjustConditions: "আপোনাৰ পৃথিৱীৰ পৰিস্থিতি নিয়ন্ত্ৰণ কৰক।",
+
+    gravity: "মাধ্যাকৰ্ষণ",
+    low: "কম",
+    normal: "স্বাভাৱিক",
+    high: "বেছি",
+
+    weather: "বতৰ",
+    clearWeather: "ফৰকাল",
+    rain: "বৰষুণ",
+    storm: "ধুমুহা",
+    snow: "তুষাৰপাত",
+    fog: "কুঁৱলী",
+
+    timeOfDay: "দিনৰ সময়",
+    midnight: "মাজনিশা",
+    noon: "দুপৰীয়া",
+
+    simulationSpeed: "চিমুলেচনৰ গতি",
+    slow: "লেহেমীয়া",
+    fast: "দ্ৰুত",
+
+    worldStatistics: "পৃথিৱীৰ পৰিসংখ্যা",
+    temperature: "উষ্ণতা",
+    atmosphere: "বায়ুমণ্ডল",
+
+    saveWorld: "পৃথিৱী সংৰক্ষণ",
+    shareWorld: "আনক শ্বেয়াৰ কৰক",
+
+    footerTagline: "নিয়ম সলনি কৰক। অসম্ভৱক অন্বেষণ কৰক।",
+
+    welcome: "WORLD LAB-লৈ স্বাগতম",
+    howToExplore: "কেনেকৈ ব্যৱহাৰ কৰিব",
+    chooseWorldHelp: "এটা পৰীক্ষা বাছনি কৰক",
+    chooseWorldHelpDesc: "পৰীক্ষাৰ তালিকাৰ পৰা বিভিন্ন পৃথিৱী বাছনি কৰক।",
+    changeSettingsHelp: "ছেটিংছ সলনি কৰক",
+    changeSettingsHelpDesc: "মাধ্যাকৰ্ষণ, বতৰ, সময় আৰু চিমুলেচনৰ গতি নিয়ন্ত্ৰণ কৰক।",
+    explorePlanetHelp: "গ্ৰহটো অন্বেষণ কৰক",
+    explorePlanetHelpDesc: "ঘূৰাবলৈ টানি নিয়ক আৰু জুম কৰিবলৈ স্ক্ৰল কৰক।",
+    saveShareHelp: "সংৰক্ষণ আৰু শ্বেয়াৰ কৰক",
+    saveShareHelpDesc: "আপোনাৰ পৰীক্ষা সংৰক্ষণ কৰক বা আনৰ সৈতে শ্বেয়াৰ কৰক।",
+    letsExplore: "আহক, অন্বেষণ কৰোঁ",
+
+    normalTitle: "আমাৰ সাধাৰণ পৃথিৱী",
+    normalDescription: "স্বাভাৱিক পৰিস্থিতিত এখন চিনাকি গ্ৰহ অন্বেষণ কৰক।",
+    gravityTitle: "কম মাধ্যাকৰ্ষণ",
+    gravityDescription: "মাধ্যাকৰ্ষণ শক্তি বহুত কমি গ'লে কি হ'ব?",
+    stormTitle: "ধুমুহাৰ পৃথিৱী",
+    stormDescription: "তীব্ৰ বায়ুমণ্ডলীয় পৰিৱৰ্তনেৰে ভৰা এখন গ্ৰহ।",
+    nightTitle: "অন্তহীন ৰাতি",
+    nightDescription: "সূৰ্যৰ পোহৰ নথকা এখন পৃথিৱী অন্বেষণ কৰক।",
+    sunnyTitle: "সূৰ্যৰ পৃথিৱী",
+    sunnyDescription: "অধিক উজ্জ্বল আৰু উষ্ণ এখন গ্ৰহ অনুভৱ কৰক।",
+    alienTitle: "অচিনাকি পৃথিৱী",
+    alienDescription: "আমাৰ চিনাকি পৰিৱেশৰ বাহিৰৰ এখন কাল্পনিক পৃথিৱী অন্বেষণ কৰক।",
+
+    customTitle: "নিজৰ পৃথিৱী",
+    customDescription: "আপুনি এই পৃথিৱীৰ ভৌতিক পৰিস্থিতি সলনি কৰি আছে।",
+    customWeatherTitle: "নিজৰ বতৰৰ পৰীক্ষা",
+    restoredTitle: "পূৰ্বৰ পৃথিৱী পুনৰুদ্ধাৰ",
+    restoredDescription: "আপোনাৰ আগতে সংৰক্ষণ কৰা পৰীক্ষাটো পুনৰুদ্ধাৰ কৰা হৈছে।",
+    sharedTitle: "শ্বেয়াৰ কৰা পৃথিৱী",
+    sharedDescription: "আপুনি আন এজন সৃষ্টিকৰ্তাৰ পৃথিৱী অন্বেষণ কৰি আছে।",
+
+    atmosphereNormal: "স্বাভাৱিক",
+    atmosphereRainy: "বৰষুণীয়া",
+    atmosphereStormy: "ধুমুহাময়",
+    atmosphereSnow: "তুষাৰপাত",
+    atmosphereFoggy: "কুঁৱলীময়",
+    atmosphereUnstable: "অস্থিৰ",
+    atmosphereDark: "আন্ধাৰ",
+    atmosphereClear: "ফৰকাল",
+    atmosphereAlien: "অচিনাকি",
+
+    activated: "সক্ৰিয় কৰা হৈছে",
+    saved: "আপোনাৰ পৰীক্ষাটো সংৰক্ষণ কৰা হ'ল!",
+    saveError: "সংৰক্ষণ কৰিব পৰা নগ'ল। ব্ৰাউজাৰৰ ষ্ট'ৰেজ পৰীক্ষা কৰক।",
+    copied: "পৃথিৱীৰ লিংক কপি কৰা হ'ল!",
+    linkCopied: "লিংক কপি কৰা হ'ল!",
+    copyError: "লিংক কপি কৰিব পৰা নগ'ল। HTTPS ব্যৱহাৰ কৰক।",
+    sharedLoaded: "শ্বেয়াৰ কৰা পৃথিৱীখন খোলা হৈছে!",
+    invalidLink: "অবৈধ শ্বেয়াৰ লিংক।",
+    worldReset: "পৃথিৱীখন স্বাভাৱিক অৱস্থালৈ ঘূৰাই অনা হ'ল",
+    fullscreenError: "ফুলস্ক্ৰীণ সুবিধা উপলব্ধ নহয়।",
+    simulationPaused: "চিমুলেচন স্থগিত",
+    worldReady: "পৃথিৱী প্ৰস্তুত",
+    simulationError: "চিমুলেচনত সমস্যা",
+    loadingError: "আপোনাৰ পৃথিৱী সৃষ্টি কৰিব পৰা নগ'ল।",
+    loadingErrorDesc: "ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি পুনৰ লোড কৰক।"
+  },
+
+  hi: {
+    simulationLive: "सिमुलेशन चालू है",
+    experimentLab: "प्रयोगशाला",
+    experiments: "प्रयोग",
+    chooseExperiment: "अन्वेषण के लिए एक दुनिया चुनें।",
+
+    normalWorld: "सामान्य दुनिया",
+    normalWorldDesc: "एक संतुलित ग्रह",
+    gravityWorld: "गुरुत्वाकर्षण बदलाव",
+    gravityWorldDesc: "गुरुत्वाकर्षण बदलें",
+    stormWorld: "तूफानी ग्रह",
+    stormWorldDesc: "तूफानों की दुनिया",
+    nightWorld: "अंधेरी दुनिया",
+    nightWorldDesc: "रात का अन्वेषण करें",
+    sunnyWorld: "धूप वाली दुनिया",
+    sunnyWorldDesc: "एक उज्ज्वल नई दुनिया",
+    alienWorld: "एलियन दुनिया",
+    alienWorldDesc: "एक अनोखा ग्रह",
+
+    randomWorld: "रैंडम दुनिया",
+    resetWorld: "दुनिया रीसेट करें",
+    sidebarTip: "नियम बदलें और देखें कि क्या होता है!",
+
+    yourUniverse: "आपका ब्रह्मांड",
+    worldTime: "दुनिया का समय",
+    loadingWorld: "आपकी दुनिया बनाई जा रही है...",
+    preparingSimulation: "3D सिमुलेशन तैयार हो रहा है",
+    liveWorld: "लाइव दुनिया",
+    autoRotate: "ऑटो रोटेट",
+    manualRotate: "मैनुअल रोटेट",
+    pause: "रोकें",
+    resume: "फिर शुरू करें",
+    interactiveSimulation: "इंटरैक्टिव 3D सिमुलेशन",
+    dragToExplore: "घुमाने के लिए खींचें · ज़ूम करने के लिए स्क्रॉल करें",
+
+    worldControls: "दुनिया के नियंत्रण",
+    changeReality: "दुनिया बदलें",
+    adjustConditions: "अपनी दुनिया की स्थितियां बदलें।",
+
+    gravity: "गुरुत्वाकर्षण",
+    low: "कम",
+    normal: "सामान्य",
+    high: "अधिक",
+
+    weather: "मौसम",
+    clearWeather: "साफ",
+    rain: "बारिश",
+    storm: "तूफान",
+    snow: "बर्फबारी",
+    fog: "कोहरा",
+
+    timeOfDay: "दिन का समय",
+    midnight: "आधी रात",
+    noon: "दोपहर",
+
+    simulationSpeed: "सिमुलेशन की गति",
+    slow: "धीमा",
+    fast: "तेज़",
+
+    worldStatistics: "दुनिया के आंकड़े",
+    temperature: "तापमान",
+    atmosphere: "वायुमंडल",
+
+    saveWorld: "दुनिया सेव करें",
+    shareWorld: "दुनिया शेयर करें",
+
+    footerTagline: "नियम बदलें। असंभव की खोज करें।",
+
+    welcome: "WORLD LAB में आपका स्वागत है",
+    howToExplore: "कैसे इस्तेमाल करें",
+    chooseWorldHelp: "एक प्रयोग चुनें",
+    chooseWorldHelpDesc: "प्रयोग पैनल से अलग-अलग दुनिया चुनें।",
+    changeSettingsHelp: "सेटिंग्स बदलें",
+    changeSettingsHelpDesc: "गुरुत्वाकर्षण, मौसम, समय और सिमुलेशन की गति बदलें।",
+    explorePlanetHelp: "ग्रह का अन्वेषण करें",
+    explorePlanetHelpDesc: "घुमाने के लिए खींचें और ज़ूम करने के लिए स्क्रॉल करें।",
+    saveShareHelp: "सेव और शेयर करें",
+    saveShareHelpDesc: "अपने प्रयोग को सेव करें या दूसरों के साथ शेयर करें।",
+    letsExplore: "आइए, अन्वेषण करें",
+
+    normalTitle: "हमारी सामान्य दुनिया",
+    normalDescription: "सामान्य परिस्थितियों में एक परिचित ग्रह का अन्वेषण करें।",
+    gravityTitle: "कम गुरुत्वाकर्षण",
+    gravityDescription: "जब गुरुत्वाकर्षण बहुत कमजोर हो जाए तो क्या होगा?",
+    stormTitle: "तूफानी दुनिया",
+    stormDescription: "तेज़ वायुमंडलीय गतिविधियों से घिरा एक ग्रह।",
+    nightTitle: "अंतहीन रात",
+    nightDescription: "सीधी धूप के बिना एक दुनिया का अन्वेषण करें।",
+    sunnyTitle: "सौर दुनिया",
+    sunnyDescription: "एक अधिक उज्ज्वल और गर्म ग्रह का अनुभव करें।",
+    alienTitle: "एलियन दुनिया",
+    alienDescription: "हमारे परिचित वातावरण से परे एक काल्पनिक दुनिया का अन्वेषण करें।",
+
+    customTitle: "आपकी अपनी दुनिया",
+    customDescription: "आप इस दुनिया की भौतिक स्थितियों को बदल रहे हैं।",
+    customWeatherTitle: "कस्टम मौसम प्रयोग",
+    restoredTitle: "पुनर्स्थापित दुनिया",
+    restoredDescription: "आपका पहले सेव किया गया प्रयोग वापस लाया गया है।",
+    sharedTitle: "शेयर की गई दुनिया",
+    sharedDescription: "आप किसी दूसरे निर्माता की दुनिया देख रहे हैं।",
+
+    atmosphereNormal: "सामान्य",
+    atmosphereRainy: "बारिश",
+    atmosphereStormy: "तूफानी",
+    atmosphereSnow: "बर्फबारी",
+    atmosphereFoggy: "कोहरे वाला",
+    atmosphereUnstable: "अस्थिर",
+    atmosphereDark: "अंधेरा",
+    atmosphereClear: "साफ",
+    atmosphereAlien: "एलियन",
+
+    activated: "सक्रिय किया गया",
+    saved: "आपका प्रयोग सेव हो गया!",
+    saveError: "सेव नहीं हो सका। ब्राउज़र स्टोरेज जांचें।",
+    copied: "प्रयोग का लिंक कॉपी हो गया!",
+    linkCopied: "लिंक कॉपी हो गया!",
+    copyError: "लिंक कॉपी नहीं हो सका। HTTPS आज़माएं।",
+    sharedLoaded: "शेयर की गई दुनिया खुल गई!",
+    invalidLink: "अमान्य शेयर लिंक।",
+    worldReset: "दुनिया सामान्य स्थिति में लौट आई",
+    fullscreenError: "फुलस्क्रीन उपलब्ध नहीं है।",
+    simulationPaused: "सिमुलेशन रुका हुआ है",
+    worldReady: "दुनिया तैयार है",
+    simulationError: "सिमुलेशन में त्रुटि",
+    loadingError: "आपकी दुनिया नहीं बनाई जा सकी।",
+    loadingErrorDesc: "इंटरनेट कनेक्शन जांचें और फिर से लोड करें।"
+  }
+};
+
+let currentLanguage = "en";
+
+function t(key) {
+  return translations[currentLanguage]?.[key]
+    ?? translations.en[key]
+    ?? key;
+}
+
+/* =====================================================
+   3. LANGUAGE SYSTEM
+===================================================== */
+
+function setLanguage(language, save = true) {
+  if (!translations[language]) language = "en";
+
+  currentLanguage = language;
+
+  document.documentElement.lang = language;
+
+  document.body.classList.remove("lang-en", "lang-as", "lang-hi");
+  document.body.classList.add(`lang-${language}`);
+
+  if (ui.language) {
+    ui.language.value = language;
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    const translation = translations[language][key];
+
+    if (translation !== undefined) {
+      element.textContent = translation;
+    }
+  });
+
+  if (save) {
+    try {
+      localStorage.setItem("whatIfWorldLanguage", language);
+    } catch (error) {
+      console.warn("Language preference could not be saved.");
+    }
+  }
+
+  updateDynamicText();
+  updateInterface();
+  updateButtons();
+}
+
+function updateDynamicText() {
+  if (!ui.title || !ui.description) return;
+
+  const titleKeys = {
+    normal: ["normalTitle", "normalDescription"],
+    gravity: ["gravityTitle", "gravityDescription"],
+    storm: ["stormTitle", "stormDescription"],
+    night: ["nightTitle", "nightDescription"],
+    sunny: ["sunnyTitle", "sunnyDescription"],
+    alien: ["alienTitle", "alienDescription"],
+    custom: ["customTitle", "customDescription"],
+    customWeather: ["customWeatherTitle", "customDescription"],
+    restored: ["restoredTitle", "restoredDescription"],
+    shared: ["sharedTitle", "sharedDescription"]
+  };
+
+  const keys = titleKeys[state.experiment];
+
+  if (keys) {
+    ui.title.textContent = t(keys[0]);
+    ui.description.textContent = t(keys[1]);
+  }
+
+  document.querySelectorAll(".experiment").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.experiment === state.experiment
+    );
+  });
+}
+
+function updateButtons() {
+  if (!ui.rotate || !ui.pause) return;
+
+  ui.rotate.innerHTML = state.autoRotate
+    ? `<span>⟳</span> ${t("autoRotate")}`
+    : `<span>⟳</span> ${t("manualRotate")}`;
+
+  ui.pause.innerHTML = state.paused
+    ? `<span>▶</span> ${t("resume")}`
+    : `<span>Ⅱ</span> ${t("pause")}`;
+}
+
+function restoreLanguage() {
+  try {
+    const saved = localStorage.getItem("whatIfWorldLanguage");
+
+    if (saved && translations[saved]) {
+      return saved;
+    }
+  } catch (error) {
+    console.warn("Language preference unavailable.");
+  }
+
+  return "en";
+}
+
+if (ui.language) {
+  ui.language.addEventListener("change", () => {
+    setLanguage(ui.language.value);
+  });
+}
+
+/* =====================================================
+   4. SIMULATION STATE
+===================================================== */
 
 const state = {
   experiment: "normal",
@@ -69,91 +574,85 @@ const state = {
 
 const presets = {
   normal: {
-    title: "Our Normal World",
-    description: "Explore a familiar planet under normal conditions.",
     gravity: 100,
     weather: "clear",
     time: 12,
     temperature: 22,
-    atmosphere: "Normal",
     planet: "normal"
   },
 
   gravity: {
-    title: "Low Gravity",
-    description: "What happens when gravity becomes much weaker?",
     gravity: 25,
     weather: "clear",
     time: 12,
     temperature: 22,
-    atmosphere: "Normal",
     planet: "normal"
   },
 
   storm: {
-    title: "Storm World",
-    description: "A planet covered by dramatic atmospheric activity.",
     gravity: 100,
     weather: "storm",
     time: 16,
     temperature: 18,
-    atmosphere: "Unstable",
     planet: "storm"
   },
 
   night: {
-    title: "Endless Night",
-    description: "Explore a world without direct daylight.",
     gravity: 100,
     weather: "clear",
     time: 0,
     temperature: -12,
-    atmosphere: "Dark",
     planet: "night"
   },
 
   sunny: {
-    title: "Solar World",
-    description: "Experience a brighter and warmer planet.",
     gravity: 100,
     weather: "clear",
     time: 14,
     temperature: 38,
-    atmosphere: "Clear",
     planet: "sunny"
   },
 
   alien: {
-    title: "Alien World",
-    description: "Explore a fictional world beyond our familiar environment.",
     gravity: 65,
     weather: "fog",
     time: 18,
     temperature: -35,
-    atmosphere: "Alien",
     planet: "alien"
   }
 };
 
 const experimentNames = Object.keys(presets);
 
-// =====================================================
-// 3. THREE.JS INITIALIZATION
-// =====================================================
+/* =====================================================
+   5. THREE.JS VARIABLES
+===================================================== */
 
-let scene, camera, renderer, controls;
-let planet, cloudLayer, atmosphere, sunLight;
-let stars, orbiters = [], weatherParticles;
+let scene;
+let camera;
+let renderer;
+let controls;
+
+let planet;
+let cloudLayer;
+let atmosphere;
+let sunLight;
+
+let stars;
+let orbiters = [];
+let weatherParticles;
 let weatherMaterial;
 let planetMaterial;
 let cloudMaterial;
+
 let clock;
-let animationFrame;
 let lightningTimer = 0;
 let lightningFlash = 0;
 let resizeObserver;
 
-const WORLD_RADIUS = 2.5;
+/* =====================================================
+   6. INITIALIZATION
+===================================================== */
 
 function init() {
   if (!ui.container) {
@@ -196,6 +695,7 @@ function init() {
   controls.minDistance = 4;
   controls.maxDistance = 14;
   controls.enablePan = false;
+  controls.autoRotate = true;
 
   clock = new THREE.Clock();
 
@@ -212,18 +712,22 @@ function init() {
 
   window.addEventListener("resize", resize);
 
-  setTimeout(() => {
-    ui.loading.classList.add("hidden");
-  }, 800);
-
   applyExperiment("normal", false);
+
+  updateSun();
+
+  if (ui.loading) {
+    setTimeout(() => {
+      ui.loading.style.display = "none";
+    }, 800);
+  }
 
   animate();
 }
 
-// =====================================================
-// 4. LIGHTING
-// =====================================================
+/* =====================================================
+   7. LIGHTING
+===================================================== */
 
 function addLights() {
   const ambient = new THREE.AmbientLight(0x8fa8dc, 1.0);
@@ -238,9 +742,9 @@ function addLights() {
   scene.add(rimLight);
 }
 
-// =====================================================
-// 5. STAR FIELD
-// =====================================================
+/* =====================================================
+   8. STARS
+===================================================== */
 
 function addStars() {
   const count = 2500;
@@ -280,9 +784,9 @@ function addStars() {
   scene.add(stars);
 }
 
-// =====================================================
-// 6. PROCEDURAL PLANET TEXTURE
-// =====================================================
+/* =====================================================
+   9. PLANET TEXTURE
+===================================================== */
 
 function createPlanetTexture() {
   const canvas = document.createElement("canvas");
@@ -307,8 +811,6 @@ function createPlanetTexture() {
 
   ctx.putImageData(image, 0, 0);
 
-  // Procedural continent shapes
-
   const continents = [
     { x: 250, y: 270, rx: 190, ry: 230 },
     { x: 520, y: 580, rx: 110, ry: 190 },
@@ -327,11 +829,8 @@ function createPlanetTexture() {
       const angle = (i / points) * Math.PI * 2;
       const variation = 0.78 + Math.random() * 0.38;
 
-      const x =
-        c.x + Math.cos(angle) * c.rx * variation;
-
-      const y =
-        c.y + Math.sin(angle) * c.ry * variation;
+      const x = c.x + Math.cos(angle) * c.rx * variation;
+      const y = c.y + Math.sin(angle) * c.ry * variation;
 
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
@@ -355,8 +854,6 @@ function createPlanetTexture() {
     ctx.stroke();
   });
 
-  // Polar ice
-
   const iceGradient = ctx.createLinearGradient(
     0, 0, 0, canvas.height
   );
@@ -376,16 +873,12 @@ function createPlanetTexture() {
   return texture;
 }
 
-// =====================================================
-// 7. CREATE PLANET
-// =====================================================
+/* =====================================================
+   10. PLANET
+===================================================== */
 
 function createPlanet() {
-  const geometry = new THREE.SphereGeometry(
-    WORLD_RADIUS,
-    96,
-    96
-  );
+  const geometry = new THREE.SphereGeometry(2.5, 96, 96);
 
   planetMaterial = new THREE.MeshStandardMaterial({
     map: createPlanetTexture(),
@@ -397,9 +890,9 @@ function createPlanet() {
   scene.add(planet);
 }
 
-// =====================================================
-// 8. CLOUD LAYER
-// =====================================================
+/* =====================================================
+   11. CLOUDS
+===================================================== */
 
 function createCloudTexture() {
   const canvas = document.createElement("canvas");
@@ -407,7 +900,6 @@ function createCloudTexture() {
   canvas.height = 512;
 
   const ctx = canvas.getContext("2d");
-
   ctx.clearRect(0, 0, 1024, 512);
 
   for (let i = 0; i < 750; i++) {
@@ -415,7 +907,8 @@ function createCloudTexture() {
     const y = Math.random() * 512;
     const radius = 4 + Math.random() * 22;
 
-    ctx.fillStyle = `rgba(255,255,255,${0.025 + Math.random() * 0.10})`;
+    ctx.fillStyle =
+      `rgba(255,255,255,${0.025 + Math.random() * 0.10})`;
 
     ctx.beginPath();
     ctx.ellipse(
@@ -434,11 +927,7 @@ function createCloudTexture() {
 }
 
 function createClouds() {
-  const geometry = new THREE.SphereGeometry(
-    WORLD_RADIUS * 1.012,
-    72,
-    72
-  );
+  const geometry = new THREE.SphereGeometry(2.5 * 1.012, 72, 72);
 
   cloudMaterial = new THREE.MeshStandardMaterial({
     map: createCloudTexture(),
@@ -452,16 +941,12 @@ function createClouds() {
   scene.add(cloudLayer);
 }
 
-// =====================================================
-// 9. ATMOSPHERE
-// =====================================================
+/* =====================================================
+   12. ATMOSPHERE
+===================================================== */
 
 function createAtmosphere() {
-  const geometry = new THREE.SphereGeometry(
-    WORLD_RADIUS * 1.09,
-    64,
-    64
-  );
+  const geometry = new THREE.SphereGeometry(2.5 * 1.09, 64, 64);
 
   const material = new THREE.ShaderMaterial({
     uniforms: {
@@ -513,9 +998,9 @@ function createAtmosphere() {
   scene.add(atmosphere);
 }
 
-// =====================================================
-// 10. ORBITING OBJECTS
-// =====================================================
+/* =====================================================
+   13. ORBITING OBJECTS
+===================================================== */
 
 function createOrbiters() {
   const colors = [
@@ -553,9 +1038,9 @@ function createOrbiters() {
   }
 }
 
-// =====================================================
-// 11. WEATHER SYSTEM
-// =====================================================
+/* =====================================================
+   14. WEATHER
+===================================================== */
 
 function createWeather() {
   const count = 1400;
@@ -591,9 +1076,7 @@ function createWeather() {
 }
 
 function updateWeather(dt) {
-  const positions =
-    weatherParticles.geometry.attributes.position;
-
+  const positions = weatherParticles.geometry.attributes.position;
   const weather = state.weather;
 
   let fallSpeed = 0;
@@ -603,15 +1086,18 @@ function updateWeather(dt) {
     weatherMaterial.color.set(0x9bdcff);
     weatherMaterial.size = 0.045;
     weatherMaterial.opacity = 0.8;
+
   } else if (weather === "snow") {
     fallSpeed = 0.7;
     weatherMaterial.color.set(0xffffff);
     weatherMaterial.size = 0.065;
     weatherMaterial.opacity = 0.95;
+
   } else if (weather === "fog") {
     weatherMaterial.color.set(0xc6d4e5);
     weatherMaterial.size = 0.09;
     weatherMaterial.opacity = 0.15;
+
   } else {
     weatherMaterial.opacity = 0;
   }
@@ -633,6 +1119,7 @@ function updateWeather(dt) {
         x = (Math.random() - 0.5) * 12;
         z = (Math.random() - 0.5) * 12;
       }
+
     } else if (weather === "fog") {
       x += Math.sin(state.elapsed + i) * dt * 0.1;
     }
@@ -643,35 +1130,23 @@ function updateWeather(dt) {
   positions.needsUpdate = true;
 }
 
-// =====================================================
-// 12. EXPERIMENT SYSTEM
-// =====================================================
+/* =====================================================
+   15. EXPERIMENT SYSTEM
+===================================================== */
 
 function applyExperiment(name, announce = true) {
   if (!presets[name]) return;
 
   state.experiment = name;
 
-  const p = presets[name];
+  const preset = presets[name];
 
-  state.gravity = p.gravity;
-  state.weather = p.weather;
-  state.time = p.time;
-  state.temperature = p.temperature;
+  state.gravity = preset.gravity;
+  state.weather = preset.weather;
+  state.time = preset.time;
+  state.temperature = preset.temperature;
 
-  ui.gravity.value = p.gravity;
-  ui.weather.value = p.weather;
-  ui.time.value = p.time;
-
-  document.querySelectorAll(".experiment").forEach(btn => {
-    btn.classList.toggle(
-      "active",
-      btn.dataset.experiment === name
-    );
-  });
-
-  ui.title.textContent = p.title;
-  ui.description.textContent = p.description;
+  updateDynamicText();
 
   const colorPresets = {
     normal: 0x438cbb,
@@ -696,45 +1171,18 @@ function applyExperiment(name, announce = true) {
     name === "storm" ? 0.52 :
     name === "night" ? 0.18 : 0.34;
 
-  if (announce) {
-    showToast(`${p.title} activated`);
-  }
-
   updateInterface();
+  updateSun();
+
+  if (announce) {
+    const title = ui.title.textContent;
+    showToast(`${title} ${t("activated")}`);
+  }
 }
 
-// =====================================================
-// 13. INTERFACE UPDATES
-// =====================================================
-
-function updateInterface() {
-  ui.gravityValue.textContent = `${state.gravity}%`;
-  ui.gravityStat.textContent =
-    `${(9.8 * state.gravity / 100).toFixed(2)} m/s²`;
-
-  ui.timeValue.textContent = formatTime(state.time);
-
-  ui.speedValue.textContent = `${state.speed}×`;
-
-  ui.temperature.textContent =
-    `${state.temperature.toFixed(1)}°C`;
-
-  const atmosphereNames = {
-    clear: "Normal",
-    rain: "Rainy",
-    storm: "Stormy",
-    snow: "Snow",
-    fog: "Foggy"
-  };
-
-  ui.atmosphere.textContent =
-    atmosphereNames[state.weather];
-
-  ui.gravity.value = state.gravity;
-  ui.weather.value = state.weather;
-  ui.time.value = state.time;
-  ui.speed.value = state.speed;
-}
+/* =====================================================
+   16. INTERFACE UPDATES
+===================================================== */
 
 function formatTime(value) {
   const hours = Math.floor(value) % 24;
@@ -746,60 +1194,92 @@ function formatTime(value) {
   return `${displayHour}:${String(minutes).padStart(2, "0")} ${period}`;
 }
 
-// =====================================================
-// 14. GRAVITY CONTROL
-// =====================================================
+function updateInterface() {
+  if (!ui.gravity) return;
+
+  const gravityMultiplier = state.gravity / 100;
+
+  ui.gravity.value = gravityMultiplier;
+  ui.gravityValue.textContent = `${gravityMultiplier.toFixed(1)}x`;
+
+  ui.gravityStat.textContent =
+    `${(9.8 * gravityMultiplier).toFixed(2)} m/s²`;
+
+  ui.time.value = state.time;
+  ui.timeValue.textContent = formatTime(state.time);
+
+  ui.speed.value = state.speed;
+  ui.speedValue.textContent = `${state.speed.toFixed(1)}x`;
+
+  ui.weather.value = state.weather;
+
+  ui.temperature.textContent =
+    `${state.temperature.toFixed(1)}°C`;
+
+  const atmosphereKeys = {
+    clear: "atmosphereNormal",
+    rain: "atmosphereRainy",
+    storm: "atmosphereStormy",
+    snow: "atmosphereSnow",
+    fog: "atmosphereFoggy"
+  };
+
+  ui.atmosphere.textContent = t(
+    atmosphereKeys[state.weather] || "atmosphereNormal"
+  );
+
+  updateButtons();
+}
+
+/* =====================================================
+   17. GRAVITY CONTROL
+===================================================== */
 
 ui.gravity.addEventListener("input", () => {
-  state.gravity = Number(ui.gravity.value);
+  state.gravity = Number(ui.gravity.value) * 100;
   state.experiment = "custom";
 
-  ui.title.textContent = "Custom Universe";
-  ui.description.textContent =
-    "You are changing the physical conditions of this world.";
-
+  updateDynamicText();
   updateInterface();
 });
 
-// =====================================================
-// 15. WEATHER CONTROL
-// =====================================================
+/* =====================================================
+   18. WEATHER CONTROL
+===================================================== */
 
 ui.weather.addEventListener("change", () => {
   state.weather = ui.weather.value;
-  state.experiment = "custom";
+  state.experiment = "customWeather";
 
-  ui.title.textContent = "Custom Weather Experiment";
-  ui.description.textContent =
-    `Atmospheric conditions changed to ${state.weather}.`;
-
+  updateDynamicText();
   updateInterface();
 });
 
-// =====================================================
-// 16. TIME CONTROL
-// =====================================================
+/* =====================================================
+   19. TIME CONTROL
+===================================================== */
 
 ui.time.addEventListener("input", () => {
   state.time = Number(ui.time.value);
   state.experiment = "custom";
 
+  updateDynamicText();
   updateInterface();
   updateSun();
 });
 
-// =====================================================
-// 17. SPEED CONTROL
-// =====================================================
+/* =====================================================
+   20. SPEED CONTROL
+===================================================== */
 
 ui.speed.addEventListener("input", () => {
   state.speed = Number(ui.speed.value);
   updateInterface();
 });
 
-// =====================================================
-// 18. DAY AND NIGHT
-// =====================================================
+/* =====================================================
+   21. DAY AND NIGHT
+===================================================== */
 
 function updateSun() {
   const angle = (state.time / 24) * Math.PI * 2;
@@ -825,13 +1305,13 @@ function updateSun() {
   ui.clock.textContent = formatTime(state.time);
 }
 
-// =====================================================
-// 19. EXPERIMENT BUTTONS
-// =====================================================
+/* =====================================================
+   22. EXPERIMENT BUTTONS
+===================================================== */
 
-document.querySelectorAll(".experiment").forEach(btn => {
-  btn.addEventListener("click", () => {
-    applyExperiment(btn.dataset.experiment);
+document.querySelectorAll(".experiment").forEach(button => {
+  button.addEventListener("click", () => {
+    applyExperiment(button.dataset.experiment);
   });
 });
 
@@ -840,8 +1320,9 @@ ui.random.addEventListener("click", () => {
     name => name !== state.experiment
   );
 
-  const choice =
-    options[Math.floor(Math.random() * options.length)];
+  const choice = options[
+    Math.floor(Math.random() * options.length)
+  ];
 
   applyExperiment(choice);
 });
@@ -854,49 +1335,40 @@ ui.reset.addEventListener("click", () => {
   state.paused = false;
   state.autoRotate = true;
 
-  ui.pause.innerHTML = "<span>Ⅱ</span> Pause";
-  ui.rotate.innerHTML = "<span>⟳</span> Auto Rotate";
-
   controls.autoRotate = true;
 
   updateInterface();
-  showToast("World restored to normal");
+  showToast(t("worldReset"));
 });
 
-// =====================================================
-// 20. AUTO ROTATION
-// =====================================================
+/* =====================================================
+   23. AUTO ROTATION
+===================================================== */
 
 ui.rotate.addEventListener("click", () => {
   state.autoRotate = !state.autoRotate;
   controls.autoRotate = state.autoRotate;
 
-  ui.rotate.innerHTML = state.autoRotate
-    ? "<span>⟳</span> Auto Rotate"
-    : "<span>⟳</span> Manual Rotate";
+  updateButtons();
 });
 
-// =====================================================
-// 21. PAUSE SIMULATION
-// =====================================================
+/* =====================================================
+   24. PAUSE SIMULATION
+===================================================== */
 
 ui.pause.addEventListener("click", () => {
   state.paused = !state.paused;
 
-  ui.pause.innerHTML = state.paused
-    ? "<span>▶</span> Resume"
-    : "<span>Ⅱ</span> Pause";
+  if (state.paused) {
+    clock.getDelta();
+  }
 
-  ui.status.textContent = state.paused
-    ? "SIMULATION PAUSED"
-    : "WORLD READY";
-
-  if (state.paused) clock.getDelta();
+  updateButtons();
 });
 
-// =====================================================
-// 22. SAVE EXPERIMENT
-// =====================================================
+/* =====================================================
+   25. SAVE EXPERIMENT
+===================================================== */
 
 ui.save.addEventListener("click", () => {
   const data = {
@@ -915,15 +1387,16 @@ ui.save.addEventListener("click", () => {
       JSON.stringify(data)
     );
 
-    showToast("Your experiment has been saved!");
+    showToast(t("saved"));
+
   } catch (error) {
-    showToast("Unable to save. Check browser storage.");
+    showToast(t("saveError"));
   }
 });
 
-// =====================================================
-// 23. SHARE EXPERIMENT
-// =====================================================
+/* =====================================================
+   26. SHARE EXPERIMENT
+===================================================== */
 
 ui.share.addEventListener("click", async () => {
   const data = {
@@ -945,37 +1418,39 @@ ui.share.addEventListener("click", async () => {
     `${location.href.split("#")[0]}#world=${encoded}`;
 
   const shareText =
-    `I created a world in WHAT IF? World Lab!\n` +
-    `Gravity: ${state.gravity}%\n` +
+    `WHAT IF? World Lab\n` +
+    `Gravity: ${(state.gravity / 100).toFixed(1)}x\n` +
     `Weather: ${state.weather}\n` +
-    `Explore my experiment: ${shareURL}`;
+    `${shareURL}`;
 
   try {
     if (navigator.share) {
       await navigator.share({
-        title: "My WHAT IF? World",
+        title: "WHAT IF? World Lab",
         text: shareText,
         url: shareURL
       });
+
     } else {
       await navigator.clipboard.writeText(shareText);
-      showToast("Experiment link copied!");
+      showToast(t("copied"));
     }
+
   } catch (error) {
     if (error.name !== "AbortError") {
       try {
         await navigator.clipboard.writeText(shareURL);
-        showToast("Link copied!");
+        showToast(t("linkCopied"));
       } catch {
-        showToast("Unable to copy link. Try HTTPS.");
+        showToast(t("copyError"));
       }
     }
   }
 });
 
-// =====================================================
-// 24. LOAD SHARED EXPERIMENT
-// =====================================================
+/* =====================================================
+   27. LOAD SHARED EXPERIMENT
+===================================================== */
 
 function loadSharedExperiment() {
   if (!location.hash.startsWith("#world=")) return;
@@ -989,9 +1464,13 @@ function loadSharedExperiment() {
       )
     );
 
-    state.experiment = "custom";
+    state.experiment = "shared";
+
     state.gravity = THREE.MathUtils.clamp(
-      Number(data.gravity) || 100, 0, 200
+      Number.isFinite(Number(data.gravity))
+        ? Number(data.gravity) : 100,
+      0,
+      300
     );
 
     state.weather = [
@@ -999,30 +1478,37 @@ function loadSharedExperiment() {
     ].includes(data.weather) ? data.weather : "clear";
 
     state.time = THREE.MathUtils.clamp(
-      Number(data.time) || 12, 0, 24
+      Number.isFinite(Number(data.time))
+        ? Number(data.time) : 12,
+      0,
+      24
     );
 
     state.speed = THREE.MathUtils.clamp(
-      Number(data.speed) || 1, 0, 10
+      Number.isFinite(Number(data.speed))
+        ? Number(data.speed) : 1,
+      0,
+      3
     );
 
-    state.temperature = Number(data.temperature) || 22;
+    state.temperature =
+      Number.isFinite(Number(data.temperature))
+        ? Number(data.temperature) : 22;
 
-    ui.title.textContent = "Shared Custom Universe";
-    ui.description.textContent =
-      "You are exploring another creator's world.";
-
+    updateDynamicText();
     updateInterface();
+    updateSun();
 
-    showToast("Shared world loaded!");
+    showToast(t("sharedLoaded"));
+
   } catch (error) {
-    showToast("Invalid shared experiment link.");
+    showToast(t("invalidLink"));
   }
 }
 
-// =====================================================
-// 25. FULLSCREEN
-// =====================================================
+/* =====================================================
+   28. FULLSCREEN
+===================================================== */
 
 ui.fullscreen.addEventListener("click", async () => {
   try {
@@ -1032,31 +1518,38 @@ ui.fullscreen.addEventListener("click", async () => {
       await document.exitFullscreen();
     }
   } catch {
-    showToast("Fullscreen is not available.");
+    showToast(t("fullscreenError"));
   }
 });
 
-// =====================================================
-// 26. HELP MODAL
-// =====================================================
+/* =====================================================
+   29. HELP MODAL
+===================================================== */
 
-ui.help.addEventListener("click", () => {
-  ui.modal.classList.remove("hidden");
-});
+function openHelp() {
+  ui.modal.classList.add("show");
+}
 
-ui.closeHelp.addEventListener("click", () => {
-  ui.modal.classList.add("hidden");
-});
+function closeHelp() {
+  ui.modal.classList.remove("show");
+}
 
-ui.modal.addEventListener("click", (event) => {
+ui.help.addEventListener("click", openHelp);
+ui.closeHelp.addEventListener("click", closeHelp);
+
+if (ui.closeHelpBottom) {
+  ui.closeHelpBottom.addEventListener("click", closeHelp);
+}
+
+ui.modal.addEventListener("click", event => {
   if (event.target === ui.modal) {
-    ui.modal.classList.add("hidden");
+    closeHelp();
   }
 });
 
-// =====================================================
-// 27. TOAST NOTIFICATIONS
-// =====================================================
+/* =====================================================
+   30. TOAST NOTIFICATIONS
+===================================================== */
 
 let toastTimeout;
 
@@ -1068,17 +1561,16 @@ function showToast(message) {
 
   toastTimeout = setTimeout(() => {
     ui.toast.classList.remove("show");
-  }, 2600);
+  }, 2800);
 }
 
-// =====================================================
-// 28. WEATHER AND LIGHTNING EFFECTS
-// =====================================================
+/* =====================================================
+   31. LIGHTNING EFFECT
+===================================================== */
 
 function updateLightning(dt) {
   if (state.weather !== "storm") {
     lightningFlash = 0;
-    sunLight.intensity = Math.max(0.2, sunLight.intensity);
     return;
   }
 
@@ -1097,34 +1589,29 @@ function updateLightning(dt) {
   }
 }
 
-// =====================================================
-// 29. ANIMATION LOOP
-// =====================================================
+/* =====================================================
+   32. ANIMATION LOOP
+===================================================== */
 
 function animate() {
-  animationFrame = requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 
   const dt = Math.min(clock.getDelta(), 0.05);
 
   if (!state.paused) {
     state.elapsed += dt;
 
-    // Planet rotation
     planet.rotation.y += dt * 0.045;
-
-    // Cloud movement
     cloudLayer.rotation.y += dt * 0.065;
 
-    // Orbiting objects
     const gravityFactor = Math.sqrt(
       Math.max(state.gravity, 5) / 100
     );
 
-    orbiters.forEach((object, index) => {
+    orbiters.forEach(object => {
       const data = object.userData;
 
-      data.angle +=
-        dt * data.speed * gravityFactor;
+      data.angle += dt * data.speed * gravityFactor;
 
       const radius =
         data.baseRadius +
@@ -1132,7 +1619,9 @@ function animate() {
 
       object.position.set(
         Math.cos(data.angle) * radius,
-        data.height + Math.sin(state.elapsed * 1.5 + data.offset) * 0.18,
+        data.height + Math.sin(
+          state.elapsed * 1.5 + data.offset
+        ) * 0.18,
         Math.sin(data.angle) * radius
       );
 
@@ -1140,10 +1629,8 @@ function animate() {
       object.rotation.y += dt * 1.1;
     });
 
-    // Weather
     updateWeather(dt);
 
-    // World clock
     if (state.speed > 0) {
       state.time = (state.time + dt * state.speed * 0.08) % 24;
 
@@ -1155,16 +1642,15 @@ function animate() {
     updateLightning(dt);
 
     stars.rotation.y += dt * 0.002;
-
   }
 
   controls.update();
   renderer.render(scene, camera);
 }
 
-// =====================================================
-// 30. RESPONSIVE RENDERING
-// =====================================================
+/* =====================================================
+   33. RESPONSIVE RENDERING
+===================================================== */
 
 function resize() {
   if (!renderer || !camera || !ui.container) return;
@@ -1180,9 +1666,9 @@ function resize() {
   renderer.setSize(width, height);
 }
 
-// =====================================================
-// 31. RESTORE SAVED EXPERIMENT
-// =====================================================
+/* =====================================================
+   34. RESTORE SAVED EXPERIMENT
+===================================================== */
 
 function restoreSavedExperiment() {
   try {
@@ -1192,12 +1678,11 @@ function restoreSavedExperiment() {
 
     const data = JSON.parse(saved);
 
-    if (presets[data.experiment]) {
-      applyExperiment(data.experiment, false);
-    }
-
     state.gravity = THREE.MathUtils.clamp(
-      Number(data.gravity) || 100, 0, 200
+      Number.isFinite(Number(data.gravity))
+        ? Number(data.gravity) : 100,
+      0,
+      300
     );
 
     state.weather = [
@@ -1205,42 +1690,54 @@ function restoreSavedExperiment() {
     ].includes(data.weather) ? data.weather : "clear";
 
     state.time = THREE.MathUtils.clamp(
-      Number(data.time) || 12, 0, 24
+      Number.isFinite(Number(data.time))
+        ? Number(data.time) : 12,
+      0,
+      24
     );
 
     state.speed = THREE.MathUtils.clamp(
-      Number(data.speed) || 1, 0, 10
+      Number.isFinite(Number(data.speed))
+        ? Number(data.speed) : 1,
+      0,
+      3
     );
 
-    state.temperature = Number(data.temperature) || 22;
+    state.temperature =
+      Number.isFinite(Number(data.temperature))
+        ? Number(data.temperature) : 22;
 
-    state.experiment = "custom";
+    state.experiment = "restored";
 
-    ui.title.textContent = "Restored Universe";
-    ui.description.textContent =
-      "Your previously saved experiment has been restored.";
-
+    updateDynamicText();
     updateInterface();
+    updateSun();
 
   } catch (error) {
     console.warn("Saved experiment could not be restored.", error);
   }
 }
 
-// =====================================================
-// 32. START APPLICATION
-// =====================================================
+/* =====================================================
+   35. START APPLICATION
+===================================================== */
 
 try {
-  init();
-  loadSharedExperiment();
+  // Restore the visitor's preferred language first.
+  setLanguage(restoreLanguage(), false);
 
-  if (!location.hash.startsWith("#world=")) {
+  // Create the 3D simulation.
+  init();
+
+  // Load a shared world or restore a saved world.
+  if (location.hash.startsWith("#world=")) {
+    loadSharedExperiment();
+  } else {
     restoreSavedExperiment();
   }
 
-  updateSun();
   updateInterface();
+  updateSun();
 
   console.log(
     "%c WHAT IF? — WORLD LAB ",
@@ -1254,10 +1751,11 @@ try {
 } catch (error) {
   console.error("World Lab initialization failed:", error);
 
-  ui.loading.innerHTML = `
-    <strong>Unable to create your universe.</strong>
-    <span>Please check your internet connection and reload.</span>
-  `;
-
-  ui.status.textContent = "SIMULATION ERROR";
+  if (ui.loading) {
+    ui.loading.style.display = "flex";
+    ui.loading.innerHTML = `
+      <strong>${t("loadingError")}</strong>
+      <span>${t("loadingErrorDesc")}</span>
+    `;
+  }
 }
